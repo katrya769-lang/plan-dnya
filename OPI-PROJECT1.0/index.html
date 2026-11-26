@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#391214">
+  <title>Мій розклад — планувальник навчального дня</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти до основного вмісту</a>
+  <header class="site-header">
+    <div class="header-content">
+      <a class="brand" href="#rozklad" aria-label="Мій розклад — на початок">Мій розклад</a>
+      <nav class="site-nav" aria-label="Основна навігація">
+        <a href="#rozklad">Розклад</a>
+        <a href="#zavdannya">Завдання</a>
+        <a href="#kalendar">Календар</a>
+        <a href="#notatky">Нотатки</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-content">
+    <section id="rozklad" class="section-block" aria-labelledby="schedule-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Навчальний тиждень</p>
+          <h1 id="schedule-heading">Мій розклад</h1>
+          <p class="section-intro">Пари, завдання й терміни — в одному місці.</p>
+        </div>
+        <button id="add-lesson-button" class="button button-primary" type="button">+ Додати пару</button>
+      </div>
+      <p id="demo-notice" class="notice notice-info" role="status" hidden></p>
+      <p id="storage-status" class="notice notice-warning" role="status" hidden></p>
+      <div id="schedule-grid" class="schedule-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="zavdannya" class="section-block" aria-labelledby="tasks-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Навчальні справи</p>
+          <h2 id="tasks-heading">Завдання</h2>
+        </div>
+        <button id="add-task-button" class="button button-primary" type="button">+ Додати завдання</button>
+      </div>
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+    </section>
+
+    <section id="kalendar" class="section-block" aria-labelledby="calendar-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Пари та строки</p>
+          <h2 id="calendar-heading">Календар</h2>
+        </div>
+      </div>
+      <div class="calendar-layout">
+        <div class="calendar-panel">
+          <div class="calendar-toolbar">
+            <button id="previous-month-button" class="button button-secondary" type="button" aria-label="Попередній місяць">←</button>
+            <h3 id="month-heading" aria-live="polite"></h3>
+            <button id="next-month-button" class="button button-secondary" type="button" aria-label="Наступний місяць">→</button>
+          </div>
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Нд</span>
+          </div>
+          <div id="calendar-days" class="calendar-days" role="group" aria-label="Дні місяця"></div>
+        </div>
+        <div class="day-panel">
+          <h3 id="selected-date-heading"></h3>
+          <ul id="day-event-list" class="event-list" aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="notatky" class="section-block" aria-labelledby="notes-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Коротко для себе</p>
+          <h2 id="notes-heading">Навчальні нотатки</h2>
+        </div>
+      </div>
+      <label class="field-label" for="notes-input">Текст нотатки</label>
+      <textarea id="notes-input" rows="5" maxlength="1000" placeholder="Запишіть важливу думку або нагадування"></textarea>
+      <div class="notes-footer">
+        <span id="notes-counter" class="muted-text">0 із 1 000 символів</span>
+        <span id="notes-status" class="muted-text" role="status" aria-live="polite">Зміни зберігаються автоматично.</span>
+      </div>
+    </section>
+
+    <section id="settings" class="section-block settings-block" aria-labelledby="settings-heading">
+      <div>
+        <p class="eyebrow">На цьому пристрої</p>
+        <h2 id="settings-heading">Налаштування</h2>
+        <p class="section-intro">Розклад залишається в сховищі цього браузера.</p>
+      </div>
+      <div class="settings-actions">
+        <button id="theme-button" class="button button-secondary" type="button">Увімкнути темну тему</button>
+        <button id="notification-button" class="button button-secondary" type="button">Дозволити сповіщення</button>
+        <button id="remove-demo-button" class="button button-quiet" type="button" hidden>Видалити демонстраційні дані</button>
+      </div>
+      <p id="notification-status" class="muted-text" role="status" aria-live="polite">Нагадування надходять, поки сторінка відкрита.</p>
+    </section>
+  </main>
+
+  <dialog id="lesson-dialog" class="form-dialog" aria-labelledby="lesson-dialog-heading">
+    <form id="lesson-form">
+      <div class="dialog-heading">
+        <h2 id="lesson-dialog-heading">Додати пару</h2>
+        <button class="button button-quiet close-dialog" type="button" aria-label="Закрити форму">Закрити</button>
+      </div>
+      <input id="lesson-id" name="id" type="hidden">
+      <label class="field-label" for="lesson-title">Предмет <span aria-hidden="true">*</span></label>
+      <input id="lesson-title" name="title" type="text" maxlength="100" required autocomplete="off">
+      <div class="form-row">
+        <div>
+          <label class="field-label" for="lesson-day">День тижня</label>
+          <select id="lesson-day" name="weekday" required>
+            <option value="1">Понеділок</option>
+            <option value="2">Вівторок</option>
+            <option value="3">Середа</option>
+            <option value="4">Четвер</option>
+            <option value="5">П’ятниця</option>
+            <option value="6">Субота</option>
+            <option value="0">Неділя</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="lesson-time">Початок</label>
+          <input id="lesson-time" name="start" type="time" value="08:30" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div>
+          <label class="field-label" for="lesson-duration">Тривалість, хв</label>
+          <input id="lesson-duration" name="duration" type="number" min="5" max="300" step="5" value="45" required>
+        </div>
+        <div>
+          <label class="field-label" for="lesson-room">Аудиторія</label>
+          <input id="lesson-room" name="room" type="text" maxlength="50">
+        </div>
+      </div>
+      <p id="lesson-error" class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="button button-quiet close-dialog" type="button">Скасувати</button>
+        <button class="button button-primary" type="submit">Зберегти пару</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="task-dialog" class="form-dialog" aria-labelledby="task-dialog-heading">
+    <form id="task-form">
+      <div class="dialog-heading">
+        <h2 id="task-dialog-heading">Додати завдання</h2>
+        <button class="button button-quiet close-dialog" type="button" aria-label="Закрити форму">Закрити</button>
+      </div>
+      <input id="task-id" name="id" type="hidden">
+      <label class="field-label" for="task-title">Назва <span aria-hidden="true">*</span></label>
+      <input id="task-title" name="title" type="text" maxlength="120" required autocomplete="off">
+      <label class="field-label" for="task-due">Строк здачі <span aria-hidden="true">*</span></label>
+      <input id="task-due" name="dueDate" type="date" required>
+      <label class="field-label" for="task-reminder">Нагадати у відкритій вкладці</label>
+      <input id="task-reminder" name="reminderAt" type="datetime-local">
+      <p class="muted-text">Браузер має бути відкритий, а сповіщення — дозволені.</p>
+      <p id="task-error" class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="button button-quiet close-dialog" type="button">Скасувати</button>
+        <button class="button button-primary" type="submit">Зберегти завдання</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <p>Навчальний проєкт · HTML, CSS і JavaScript · Без сервера</p>
+  </footer>
+</body>
+</html>

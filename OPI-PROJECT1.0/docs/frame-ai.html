@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каркас «Мій розклад»</title>
+</head>
+<body>
+  <header>
+    <h1>Мій розклад</h1>
+    <nav aria-label="Основна навігація">
+      <a href="#rozklad">Розклад</a>
+      <a href="#zavdannya">Завдання</a>
+      <a href="#kalendar">Календар</a>
+      <a href="#notatky">Нотатки</a>
+    </nav>
+  </header>
+  <main>
+    <section id="rozklad">
+      <h2>Розклад на тиждень</h2>
+      <button type="button">Додати пару</button>
+      <h3>Понеділок</h3>
+      <ul>
+        <li>08:30–09:15 — Математика, аудиторія 12</li>
+      </ul>
+      <h3>Вівторок</h3>
+      <ul>
+        <li>10:20–11:05 — Історія, аудиторія 8</li>
+      </ul>
+      <p>Приклади занять можна замінити власним розкладом.</p>
+    </section>
+    <section id="zavdannya">
+      <h2>Завдання</h2>
+      <button type="button">Додати завдання</button>
+      <ul>
+        <li>Вправи з алгебри — до 10 грудня</li>
+      </ul>
+    </section>
+    <section id="kalendar">
+      <h2>Календар навчальних подій</h2>
+      <h3>Грудень 2026</h3>
+      <p>Пн, Вт, Ср, Чт, Пт, Сб, Нд</p>
+      <button type="button" aria-label="Попередній місяць">Попередній місяць</button>
+      <button type="button" aria-label="Наступний місяць">Наступний місяць</button>
+      <h3>10 грудня</h3>
+      <ul>
+        <li>10:00 — Вправи з алгебри</li>
+      </ul>
+    </section>
+    <section id="notatky">
+      <h2>Навчальні нотатки</h2>
+      <label for="notes">Текст нотатки</label>
+      <textarea id="notes" maxlength="1000"></textarea>
+      <h2>Налаштування</h2>
+      <button type="button">Увімкнути темну тему</button>
+      <button type="button">Дозволити сповіщення</button>
+      <p>Нагадування працюють, поки сторінка відкрита.</p>
+    </section>
+  </main>
+</body>
+</html>

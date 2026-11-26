@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" role="img" aria-labelledby="title description">
+  <title id="title">Вайрфрейм завдань і календаря</title>
+  <desc id="description">Мобільний екран завдань з місячним календарем і подіями дня.</desc>
+  <rect x="1" y="1" width="388" height="842" rx="20" fill="#ffffff" stroke="#1f2933" stroke-width="2"/>
+  <text x="24" y="51" font-family="Arial" font-size="24" font-weight="700" fill="#1f2933">Завдання і календар</text>
+  <text x="24" y="82" font-family="Arial" font-size="15" fill="#52606d">Розклад · Завдання · Календар</text>
+  <path d="M24 100h342" stroke="#9eaaa5"/>
+  <rect x="24" y="120" width="342" height="48" rx="8" fill="#ffffff" stroke="#1e6b52" stroke-width="2"/>
+  <text x="43" y="150" font-family="Arial" font-size="16" fill="#1e6b52">+ Додати завдання</text>
+  <text x="24" y="211" font-family="Arial" font-size="20" font-weight="700" fill="#1f2933">Грудень 2026</text>
+  <rect x="24" y="228" width="342" height="203" rx="8" fill="#ffffff" stroke="#9eaaa5"/>
+  <text x="49" y="264" font-family="Arial" font-size="14" fill="#52606d">Пн   Вт   Ср   Чт   Пт   Сб   Нд</text>
+  <path d="M40 280h309M40 316h309M40 352h309M40 388h309" stroke="#d7dfdb"/>
+  <text x="50" y="305" font-family="Arial" font-size="15" fill="#1f2933">1    2    3    4    5    6    7</text>
+  <text x="50" y="341" font-family="Arial" font-size="15" fill="#1f2933">8    9   10   11  12  13  14</text>
+  <text x="50" y="377" font-family="Arial" font-size="15" fill="#1f2933">15  16  17  18  19  20  21</text>
+  <text x="50" y="413" font-family="Arial" font-size="15" fill="#1f2933">22  23  24  25  26  27  28</text>
+  <text x="24" y="476" font-family="Arial" font-size="19" font-weight="700" fill="#1f2933">10 грудня</text>
+  <rect x="24" y="491" width="342" height="71" rx="8" fill="#f3f7f5" stroke="#9eaaa5"/>
+  <text x="40" y="522" font-family="Arial" font-size="15" fill="#1f2933">10:00 · Вправи з алгебри</text>
+  <text x="40" y="546" font-family="Arial" font-size="14" fill="#52606d">Завдання · до виконання</text>
+  <text x="24" y="611" font-family="Arial" font-size="16" fill="#52606d">Немає подій — покажи порожній стан</text>
+  <rect x="24" y="642" width="342" height="48" rx="8" fill="#ffffff" stroke="#1e6b52"/>
+  <text x="42" y="672" font-family="Arial" font-size="16" fill="#1e6b52">← Попередній  ·  Наступний →</text>
+</svg>

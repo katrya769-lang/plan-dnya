@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Прототип — тижневий розклад</title>
+  <style>
+    :root {
+      font: 16px/1.5 "Times New Roman", Times, serif;
+      color: #160f0c;
+      background: #c0bab3;
+    }
+
+    body {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 16px;
+      background: #c0bab3;
+    }
+
+    header,
+    main,
+    article {
+      padding: 20px;
+      border: 1px solid #887d77;
+      border-radius: 14px;
+      background: #f7f5f3;
+    }
+
+    nav,
+    .lesson {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    a,
+    button {
+      color: #391214;
+      font: inherit;
+    }
+
+    button {
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 2px solid #391214;
+      border-radius: 9px;
+      background: #ffffff;
+    }
+
+    article {
+      margin-block: 12px;
+      padding: 14px;
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Мій розклад</h1>
+    <nav aria-label="Основна навігація">
+      <a href="../index.html#rozklad">Розклад</a>
+      <a href="../index.html#zavdannya">Завдання</a>
+      <a href="../index.html#kalendar">Календар</a>
+    </nav>
+  </header>
+  <main>
+    <h2>Понеділок</h2>
+    <article class="lesson">
+      <div>
+        <strong>08:30–09:15</strong>
+        <p>Математика</p>
+        <p>Аудиторія 12</p>
+      </div>
+      <button type="button">Редагувати пару</button>
+    </article>
+    <article class="lesson">
+      <div>
+        <strong>09:30–10:15</strong>
+        <p>Українська мова</p>
+        <p>Аудиторія 5</p>
+      </div>
+      <button type="button">Редагувати пару</button>
+    </article>
+    <button type="button">+ Додати пару</button>
+    <p>Демо-макет: приклади предметів і час замініть на власні.</p>
+  </main>
+</body>
+</html>
