@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" role="img" aria-labelledby="title description">
+  <title id="title">Порожній стан тижневого розкладу</title>
+  <desc id="description">Екран без доданих занять із підказкою й кнопкою створення першої пари.</desc>
+  <rect x="1" y="1" width="388" height="842" rx="20" fill="#ffffff" stroke="#1f2933" stroke-width="2"/>
+  <text x="24" y="51" font-family="Arial" font-size="24" font-weight="700" fill="#1f2933">Мій розклад</text>
+  <text x="24" y="81" font-family="Arial" font-size="16" fill="#52606d">Розклад · Завдання · Календар</text>
+  <path d="M24 99h342" stroke="#9eaaa5"/>
+  <text x="24" y="148" font-family="Arial" font-size="22" font-weight="700" fill="#1f2933">Розклад на тиждень</text>
+  <rect x="24" y="175" width="342" height="174" rx="10" fill="#f3f7f5" stroke="#9eaaa5"/>
+  <text x="45" y="229" font-family="Arial" font-size="17" font-weight="700" fill="#1f2933">Занять поки немає</text>
+  <text x="45" y="261" font-family="Arial" font-size="15" fill="#52606d">Додайте першу пару, щоб</text>
+  <text x="45" y="284" font-family="Arial" font-size="15" fill="#52606d">заповнити свій тиждень.</text>
+  <rect x="45" y="299" width="232" height="38" rx="6" fill="#ffffff" stroke="#1e6b52" stroke-width="2"/>
+  <text x="62" y="324" font-family="Arial" font-size="15" fill="#1e6b52">+ Додати першу пару</text>
+  <text x="24" y="402" font-family="Arial" font-size="19" font-weight="700" fill="#1f2933">Завдання</text>
+  <rect x="24" y="422" width="342" height="84" rx="8" fill="#f3f7f5" stroke="#9eaaa5"/>
+  <text x="44" y="457" font-family="Arial" font-size="15" fill="#52606d">Завдань поки немає.</text>
+  <text x="44" y="480" font-family="Arial" font-size="15" fill="#52606d">Додайте перше завдання.</text>
+</svg>
